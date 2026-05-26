@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeNet - Socialize & Connect</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTH SCREEN (Login & Register) -->
+  <div id="auth-screen" class="auth-container">
+    <div class="auth-background-effects">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <i data-lucide="share-2" class="logo-icon"></i>
+          <h1>VibeNet</h1>
+        </div>
+        <p class="subtitle">Connect with friends, share your vibe</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="auth-tabs">
+        <button id="tab-login-btn" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tab-register-btn" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <div class="input-wrapper">
+            <i data-lucide="user" class="input-icon"></i>
+            <input type="text" id="login-username" placeholder="Enter your username or email" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="lock" class="input-icon"></i>
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit-btn">
+          <span>Log In</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <div class="input-wrapper">
+            <i data-lucide="at-sign" class="input-icon"></i>
+            <input type="text" id="register-username" placeholder="Choose a username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <div class="input-wrapper">
+            <i data-lucide="mail" class="input-icon"></i>
+            <input type="email" id="register-email" placeholder="Enter your email" required autocomplete="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="lock" class="input-icon"></i>
+            <input type="password" id="register-password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="register-bio">Bio (Optional)</label>
+          <div class="input-wrapper">
+            <i data-lucide="file-text" class="input-icon"></i>
+            <input type="text" id="register-bio" placeholder="Tell us about yourself">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="register-avatar">Avatar URL (Optional)</label>
+          <div class="input-wrapper">
+            <i data-lucide="image" class="input-icon"></i>
+            <input type="url" id="register-avatar" placeholder="https://example.com/avatar.jpg">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit-btn">
+          <span>Create Account</span>
+          <i data-lucide="check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP INTERFACE (Main Grid Layout) -->
+  <div id="app-screen" class="app-layout hidden">
+    <!-- Left Sidebar (Navigation) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="share-2" class="logo-icon"></i>
+          <span>VibeNet</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button id="nav-feed" class="nav-item active" onclick="navigateTo('feed')">
+          <i data-lucide="home"></i>
+          <span>Home Feed</span>
+        </button>
+        <button id="nav-explore" class="nav-item" onclick="navigateTo('explore')">
+          <i data-lucide="compass"></i>
+          <span>Explore Users</span>
+        </button>
+        <button id="nav-profile" class="nav-item" onclick="navigateTo('profile')">
+          <i data-lucide="user"></i>
+          <span>My Profile</span>
+        </button>
+      </nav>
+
+      <!-- Current User Profile Card in Sidebar -->
+      <div class="sidebar-footer">
+        <div class="user-card" id="sidebar-user-card" onclick="navigateTo('profile')">
+          <img id="sidebar-user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" alt="avatar" class="avatar-img">
+          <div class="user-info">
+            <span class="user-name" id="sidebar-username">username</span>
+            <span class="user-handle" id="sidebar-userhandle">@handle</span>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()" title="Log out">
+          <i data-lucide="log-out"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+      <!-- 1. FEED PAGE -->
+      <section id="page-feed" class="page-section">
+        <header class="page-header">
+          <h2>Home Feed</h2>
+          <div class="feed-tabs">
+            <button id="feed-tab-all" class="feed-tab active" onclick="loadFeed('all')">Global Explore</button>
+            <button id="feed-tab-following" class="feed-tab" onclick="loadFeed('following')">Following</button>
+          </div>
+        </header>
+
+        <!-- Create Post Card -->
+        <div class="create-post-card card">
+          <div class="create-post-header">
+            <img id="create-post-avatar" src="" alt="avatar" class="avatar-img">
+            <textarea id="post-content-input" placeholder="What's sharing, what's your vibe today?..." rows="3" required></textarea>
+          </div>
+          <div class="create-post-attachment collapse-input" id="image-input-wrapper">
+            <div class="input-wrapper">
+              <i data-lucide="image" class="input-icon"></i>
+              <input type="url" id="post-image-input" placeholder="Attach an image URL (optional)...">
+            </div>
+          </div>
+          <div class="create-post-actions">
+            <button class="btn-icon" onclick="toggleImageInput()" title="Add Image URL">
+              <i data-lucide="image"></i>
+              <span>Add Image</span>
+            </button>
+            <button class="btn btn-primary" onclick="createPost()">
+              <span>Post</span>
+              <i data-lucide="send"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Posts List -->
+        <div id="posts-container" class="posts-list">
+          <!-- Dynamically populated via JS -->
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Gathering vibes...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EXPLORE PAGE -->
+      <section id="page-explore" class="page-section hidden">
+        <header class="page-header">
+          <h2>Explore Users</h2>
+          <p>Find new accounts, follow interests, and expand your feed</p>
+        </header>
+
+        <div id="explore-users-grid" class="explore-grid">
+          <!-- Dynamically populated via JS -->
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Finding awesome people...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROFILE PAGE -->
+      <section id="page-profile" class="page-section hidden">
+        <!-- Profile details -->
+        <div class="profile-card card" id="profile-details-card">
+          <div class="profile-banner"></div>
+          <div class="profile-avatar-container">
+            <img id="profile-avatar" src="" alt="avatar" class="profile-avatar-img">
+            <button class="btn btn-secondary edit-profile-btn" id="profile-action-btn" onclick="openEditProfileModal()">
+              <i data-lucide="edit-3"></i>
+              <span>Edit Profile</span>
+            </button>
+          </div>
+          <div class="profile-info">
+            <h2 id="profile-display-name">Alex Travels</h2>
+            <p id="profile-display-handle">@alex_travels</p>
+            <p id="profile-display-bio" class="profile-bio">Exploring the world and writing code.</p>
+
+            <div class="profile-stats">
+              <div class="stat-item">
+                <span class="stat-number" id="profile-posts-count">0</span>
+                <span class="stat-label">Posts</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="profile-followers-count">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="profile-following-count">0</span>
+                <span class="stat-label">Following</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">User Posts</h3>
+        <!-- User's Posts list -->
+        <div id="user-posts-container" class="posts-list">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar (Suggested Contacts / Stats) -->
+    <aside class="right-sidebar">
+      <div class="suggested-card card">
+        <h3>Who to Follow</h3>
+        <div class="suggested-users-list" id="suggested-users-sidebar">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+      <div class="footer-links">
+        <p>&copy; 2026 VibeNet Inc.</p>
+        <p>Built with Express, SQLite &amp; CSS Glassmorphism</p>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Bar (Bottom) -->
+    <div class="mobile-nav">
+      <button id="mobile-nav-feed" class="mobile-nav-item active" onclick="navigateTo('feed')">
+        <i data-lucide="home"></i>
+      </button>
+      <button id="mobile-nav-explore" class="mobile-nav-item" onclick="navigateTo('explore')">
+        <i data-lucide="compass"></i>
+      </button>
+      <button id="mobile-nav-profile" class="mobile-nav-item" onclick="navigateTo('profile')">
+        <i data-lucide="user"></i>
+      </button>
+      <button class="mobile-nav-item" onclick="handleLogout()">
+        <i data-lucide="log-out"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div id="edit-profile-modal" class="modal-overlay hidden" onclick="closeEditProfileModal(event)">
+    <div class="modal-card card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="close-btn" onclick="closeEditProfileModal()">&times;</button>
+      </div>
+      <form id="edit-profile-form" onsubmit="handleProfileUpdate(event)">
+        <div class="form-group">
+          <label for="edit-bio">Bio</label>
+          <div class="input-wrapper">
+            <i data-lucide="file-text" class="input-icon"></i>
+            <textarea id="edit-bio" rows="3" placeholder="Tell the world about yourself..." required></textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-avatar">Avatar URL</label>
+          <div class="input-wrapper">
+            <i data-lucide="image" class="input-icon"></i>
+            <input type="url" id="edit-avatar" placeholder="https://example.com/avatar.jpg" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeEditProfileModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Entry -->
+  <script src="app.js"></script>
+</body>
+</html>
